@@ -96,6 +96,7 @@ Clean and level-match each piece with `bash tools/vox_clean.sh segments.txt`, th
 | `mimo_listen.py`, `mimo_asr.py`, `mimo_count.py`, `mimo_tts.py` | Paid MiMo AI: describe what a clip's audio contains, transcribe speech, count people in photos, make a narrator voice |
 | `beats/`, `whisper/` | Container recipes for librosa beat analysis and faster-whisper transcription |
 | `realesrgan/` | Notes for the Real-ESRGAN photo upscaler (download the binary yourself) |
+| `sync_skills.sh` | Copy `.claude/skills` to `.agents/skills` so Claude Code and Codex see the same skills |
 
 ### Paid service: MiMo
 
@@ -181,8 +182,21 @@ The original project also had scripts tied to its own photos and songs: a photo 
 per-photo card copies, a check that every photo is used once, a fixed render list, and three original music scores
 synthesised for specific films. They were removed with the personal media. Ask if you want a generic version of any of them.
 
-## Claude Code skills (`.claude/skills/`)
+## AI assistant skills: Claude Code and Codex
 
-Instruction packs for [Claude Code](https://claude.com/claude-code) (optional; only needed if you want Claude to help drive this project), available when you open this folder: the Remotion set
-(`remotion-best-practices`, `remotion-render`, ...), `three-best-practices`, the HyperFrames set, and `mimo-asr` / `mimo-tts`.
-Most are third-party packs and keep their own licences; check them before you redistribute this repo outside the company.
+Instruction packs that help an AI coding assistant drive this project. They are optional: the toolkit runs without them.
+The same 46 skills are kept in two folders, so they work with no setup in either tool:
+
+| Folder | Read by |
+|---|---|
+| `.claude/skills/` | [Claude Code](https://claude.com/claude-code) |
+| `.agents/skills/` | [OpenAI Codex](https://developers.openai.com/codex/skills) |
+
+They include the Remotion set (`remotion-best-practices`, `remotion-render`, ...), `three-best-practices`, the HyperFrames set,
+`make-the-film`, and `mimo-asr` / `mimo-tts`. Open the repo folder in either tool and they are picked up (restart the tool if it
+was already open).
+
+**Editing a skill:** change it in `.claude/skills/`, then run `bash tools/sync_skills.sh` to copy it to `.agents/skills/`,
+and commit both folders.
+
+Most skills are third-party packs and keep their own licences; check them before you redistribute this repo outside the company.
