@@ -1,0 +1,30 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# dependencies / virtualenvs / caches
+node_modules/
+.venv/
+__pycache__/
+tools/whisper_cache/
+
+# renders and scratch work (regenerable, can be hundreds of MB)
+output/
+work/
+*.mp4
+!video/public/demo/*.mp4
+
+# your own media: keep it out of git
+video/public/media/
+media/
+
+# bundled binaries / models (download from the Real-ESRGAN release)
+tools/realesrgan/*.exe
+tools/realesrgan/*.dll
+tools/realesrgan/models/
+
+# local tooling state
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
